@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080811"><title>RING ESCAPE STUDIO</title><link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">◎</span><span>RING ESCAPE <b>STUDIO</b></span></a><span class="version">BETA 0.2</span></header>
+<main class="app">
+<section class="preview-panel">
+ <div class="section-heading"><div><p class="eyebrow">LIVE CANVAS</p><h1>Your creation</h1></div><span class="live-dot">LIVE PREVIEW</span></div>
+ <div class="stage-wrap"><canvas id="stage" width="540" height="960"></canvas><div class="stage-hud"><span id="sceneLabel">RING ESCAPE</span><span>9:16</span></div></div>
+ <div class="transport"><button id="playBtn" class="primary-btn">▶ Play preview</button><button id="resetBtn" class="quiet-btn">↺ Reset</button></div>
+ <p id="status" class="status">Upload a track, then run Smart Audio Analysis.</p>
+</section>
+<section class="editor-panel">
+ <div class="section-heading"><div><p class="eyebrow">PROJECT SETTINGS</p><h2>Editor</h2></div></div>
+ <div class="card">
+  <div class="card-title"><span class="step">01</span><div><h3>Audio track</h3><p>Choose an MP3 or WAV file</p></div></div>
+  <label class="upload-zone" for="audioFile"><span class="upload-icon">＋</span><strong>Choose audio file</strong><small>MP3 / WAV · stays on your device</small></label>
+  <input id="audioFile" type="file" accept="audio/mpeg,audio/wav,audio/*" hidden>
+  <div class="audio-info" id="audioInfo">No audio selected</div><audio id="audio" controls></audio>
+  <button id="analyzeBtn" class="export-btn" disabled>✦ Analyze audio automatically</button>
+  <div id="analysisResult" class="analysis-result">Analysis results will appear here.</div>
+ </div>
+ <div class="card">
+  <div class="card-title"><span class="step">02</span><div><h3>Smart Escape</h3><p>Automatic escape timing from music peaks</p></div></div>
+  <div class="control"><label for="escapeCount">Number of escapes <output id="escapeCountOut">12</output></label><input id="escapeCount" type="range" min="3" max="30" value="12"></div>
+  <div class="control"><label for="smartness">Peak sensitivity <output id="smartnessOut">65%</output></label><input id="smartness" type="range" min="20" max="95" value="65"></div>
+  <div class="control"><label for="ringCount">Ring count <output id="ringCountOut">18</output></label><input id="ringCount" type="range" min="5" max="36" value="18"></div>
+  <div class="control"><label for="speed">Ball speed <output id="speedOut">1.0×</output></label><input id="speed" type="range" min="0.5" max="2.5" value="1" step="0.1"></div>
+  <div class="control"><label for="gap">Opening size <output id="gapOut">24°</output></label><input id="gap" type="range" min="8" max="60" value="24"></div>
+  <div class="control"><label for="palette">Color theme</label><select id="palette"><option value="rainbow">Rainbow</option><option value="cosmos">Cosmos</option><option value="ice">Ice blue</option><option value="fire">Fire</option></select></div>
+  <button id="rebuildBtn" class="quiet-btn full-btn">↻ Recalculate escape moments</button>
+ </div>
+ <div class="card">
+  <div class="card-title"><span class="step">03</span><div><h3>Spectrum finale</h3><p>Radial spectrum ending scene</p></div></div>
+  <div class="switch-row"><div><strong>Enable Spectrum finale</strong><small>Starts when the final escape completes</small></div><label class="switch"><input id="spectrumOn" type="checkbox" checked><span></span></label></div>
+  <div class="control"><label for="sensitivity">Audio sensitivity <output id="sensitivityOut">1.2×</output></label><input id="sensitivity" type="range" min="0.4" max="3" value="1.2" step="0.1"></div>
+  <div class="control"><label for="barCount">Spectrum bars <output id="barCountOut">160</output></label><input id="barCount" type="range" min="64" max="240" value="160" step="8"></div>
+ </div>
+ <div class="card export-card">
+  <div class="card-title"><span class="step">04</span><div><h3>Export video</h3><p>Canvas recording · browser-side</p></div></div>
+  <div class="export-meta"><span>Canvas</span><b>540 × 960 · 9:16</b></div><div class="export-meta"><span>Format</span><b>WebM</b></div>
+  <button id="exportBtn" class="export-btn">⬇ Export video</button><small class="hint">Keep this page open while recording. This mobile prototype exports WebM; MP4 is a later milestone.</small>
+ </div>
+</section></main>
+<footer>RING ESCAPE STUDIO <span>Audio-driven creator tool · V0.2</span></footer>
+<script type="module" src="./src/main.js"></script>
+</body></html>
